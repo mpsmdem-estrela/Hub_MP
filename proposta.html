@@ -1,390 +1,640 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Preencher proposta | MP Serviços</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Gerador de proposta comercial da MP Serviços — síndico profissional, assessoria condominial e diagnóstico, direto do celular.">
 <style>
-@page{size:A4 portrait;margin:0}
-*{box-sizing:border-box}
-:root{--navy:#0F2233;--blue:#2E5A88;--blue2:#4F7FB3;--mist:#F4F6F8;--gray:#5F6B73;--mid:#9AA3A8;--line:#C7CED4;--white:#fff;--green:#2E7D32}
-html,body{margin:0;padding:0;background:#e9edf0;color:var(--navy);font-family:Montserrat,"Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.toolbar{position:fixed;z-index:99;right:18px;bottom:18px;display:flex;gap:8px}
-.toolbar button{border:0;border-radius:999px;background:var(--navy);color:#fff;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px #0f223344}
-.toolbar button.secondary{background:var(--blue)}
-.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--white);margin:10mm auto;padding:18mm 20mm 23mm;box-shadow:0 6px 24px #172b3a33;page-break-after:always;break-after:page}
-.page:last-of-type{page-break-after:auto;break-after:auto}
-.page-head{display:flex;align-items:center;justify-content:space-between;min-height:17mm;padding-bottom:4mm;border-bottom:1px solid var(--line);margin-bottom:10mm}
-/* Símbolo da MP Serviços com o halo luminoso do site de referência. */
-.logo-slot{width:42mm;height:18mm;display:flex;align-items:center;justify-content:center;border:0;flex:0 0 auto}
-.logo-halo{position:relative;width:16mm;height:16mm;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.logo-halo::before{content:"";position:absolute;inset:-4mm;background:radial-gradient(circle,rgba(79,127,179,.5) 0%,rgba(79,127,179,.18) 45%,transparent 75%);border-radius:50%;z-index:0;pointer-events:none}
-.logo-halo img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2mm rgba(79,127,179,.58)) brightness(1.08)}
-.cover-slot{width:54mm;height:30mm;margin-bottom:17mm;border:1px dashed var(--mid);border-radius:2mm}
-.head-label{font-size:7pt;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);font-weight:800;text-align:right}
-.page-no{position:absolute;left:20mm;right:20mm;bottom:10mm;border-top:1px solid var(--line);padding-top:3mm;display:flex;justify-content:space-between;color:var(--gray);font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase}
-.cover{background:var(--navy);color:var(--white);padding:20mm}
-.cover .logo-slot{width:54mm;height:30mm;margin-left:auto;margin-bottom:20mm}.cover .logo-halo{width:26mm;height:26mm}
-.cover-label{font-size:8pt;letter-spacing:.23em;text-transform:uppercase;color:#9FB9D9;font-weight:800;display:flex;align-items:center;gap:3mm;margin-bottom:7mm}
-.cover-label:before{content:"";width:10mm;height:1.2mm;background:var(--blue2)}
-.cover h1{font-size:31pt;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 8mm;max-width:158mm}
-.cover h1 span{color:#9FB9D9}
-.cover-lead{max-width:145mm;font-size:13pt;line-height:1.5;color:#E4EAF0}
-.cover-client{margin-top:22mm;border-left:1.4mm solid var(--blue2);padding:4mm 0 4mm 6mm}
-.cover-client small{display:block;color:#9FB9D9;text-transform:uppercase;letter-spacing:.16em;font-size:7.5pt;font-weight:800;margin-bottom:2mm}
-.cover-client strong{font-size:16pt;line-height:1.25}
-.cover-meta{position:absolute;left:20mm;right:20mm;bottom:24mm;display:flex;justify-content:space-between;gap:10mm;border-top:1px solid #ffffff33;padding-top:5mm;font-size:9pt;color:#D6E0E7}
-.kicker{font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:3mm}
-h2{font-size:23pt;line-height:1.1;letter-spacing:-.015em;color:var(--navy);margin:0 0 5mm;text-transform:uppercase}
-h3{font-size:12pt;line-height:1.2;color:var(--navy);margin:0 0 2.5mm}
-p{font-size:10pt;line-height:1.6;color:#37434B;margin:0 0 4mm}
-.lead{font-size:12pt;line-height:1.55;color:#37434B;max-width:165mm;margin-bottom:8mm}
-.rule{height:1.1mm;width:15mm;background:var(--blue);margin:4mm 0 7mm}
-.edit{outline:none;border-radius:1mm}
-
-.token{color:var(--blue);font-weight:700}
-.field-label{font-size:7pt;display:block;text-transform:uppercase;letter-spacing:.13em;color:var(--gray);font-weight:800;margin-bottom:1.5mm}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;margin:6mm 0 8mm}
-.info{border-bottom:1px solid var(--line);padding:2mm 0 3mm;min-height:14mm}
-.info strong{font-size:10pt;line-height:1.35;display:block}
-.note{background:var(--mist);border-left:1mm solid var(--blue);padding:4mm 5mm;margin:6mm 0;font-size:9pt;line-height:1.5;color:#37434B}
-.service{border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm;margin:0 0 4mm;display:grid;grid-template-columns:8mm 1fr;gap:3mm;break-inside:avoid}
-.service input[type=checkbox]{width:5mm;height:5mm;accent-color:var(--blue);margin:1mm 0 0}
-.service h3{font-size:11pt}
-.service p{font-size:9pt;margin:0}
-.service small{display:block;margin-top:2mm;color:var(--gray);font-size:8pt}
-.icon{width:7mm;height:7mm;stroke:var(--blue);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:2mm}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:5mm}
-.pillar{background:var(--mist);padding:4mm;border-radius:2mm;min-height:30mm}
-.pillar b{display:block;font-size:9pt;color:var(--navy);margin-bottom:1.5mm}
-.pillar span{display:block;font-size:8.5pt;line-height:1.45;color:#4D5961}
-.steps{counter-reset:step;list-style:none;margin:6mm 0;padding:0}
-.steps li{counter-increment:step;position:relative;padding:0 0 5mm 12mm;margin:0 0 4mm;border-bottom:1px solid var(--line)}
-.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--blue);font-size:14pt;font-weight:900}
-.steps b{display:block;font-size:10pt;margin-bottom:1mm}
-.steps span{font-size:9pt;line-height:1.5;color:#4D5961}
-table{width:100%;border-collapse:collapse;margin:5mm 0;font-size:8.5pt}
-th{background:var(--navy);color:var(--white);text-align:left;padding:3mm 2.5mm;font-size:7.5pt;text-transform:uppercase;letter-spacing:.08em}
-td{border-bottom:1px solid var(--line);padding:3mm 2.5mm;vertical-align:top;color:#37434B}
-td.center{text-align:center}
-input[type=number],.edit-cell{font:inherit;color:var(--navy);background:transparent;border:0;border-bottom:1px dotted var(--mid);padding:1mm;width:100%;min-width:20mm}
-input[type=number]:focus,.editable-cell:focus{outline:1px solid var(--blue);background:#eef4fa}
-input[type=number]{text-align:right}
-.money-box{background:var(--navy);color:white;border-radius:3mm;padding:6mm;margin-top:5mm;display:flex;justify-content:space-between;align-items:center;gap:6mm}
-.money-box span{font-size:9pt;color:#D6E0E7}
-.money-box strong{font-size:13pt;line-height:1.35;text-align:right;color:#fff}
-.conditions{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
-.condition{border:1px solid var(--line);padding:4mm;border-radius:2mm;min-height:24mm}
-.condition b{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:2mm}
-.condition p{font-size:9pt;margin:0}
-.signatures{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:16mm}
-.signature{border-top:1px solid var(--mid);padding-top:3mm;text-align:center;font-size:8pt;color:var(--gray);min-height:17mm}
-.signature strong{display:block;color:var(--navy);font-size:9pt;margin-bottom:1mm}
-.contact-card{background:var(--mist);border-radius:3mm;padding:7mm 8mm;margin-top:7mm}
-.contact-card strong{display:block;font-size:14pt;color:var(--navy);margin-bottom:2mm}
-.contact-card p{margin:1mm 0;font-size:9pt}
-.disclaimer{font-size:8pt;color:var(--gray);line-height:1.5;margin-top:6mm}
-@media print{
- html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
- .page{width:210mm!important;height:297mm!important;margin:0!important;box-shadow:none!important;overflow:hidden!important;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
- .page:last-of-type{break-after:auto;page-break-after:auto}
- .toolbar,.screen-only{display:none!important}
- .edit:focus,input:focus{background:transparent!important;box-shadow:none!important}
- input[type=number],.edit-cell{border-bottom:0}
+:root{
+  --navy:#0F2233; --navy2:#123A5C; --blue:#2E5A88; --blue2:#4F7FB3;
+  --cyan:#26AEE0; --cyan-soft:#E8F4FB; --ink:#1C2B38; --muted:#5A6B7A;
+  --line:#DBE4EC; --bg:#F4F6F8; --gold:#F0D48A; --ok:#1FAA55;
+  --radius:16px; --shadow:0 10px 30px rgba(15,34,51,.12);
 }
-@media screen and (max-width:800px){.page{width:100%;height:auto;min-height:100vh;margin:0 auto 8mm;padding:12mm 8mm 22mm}.page-no{left:8mm;right:8mm}.cover-meta{left:8mm;right:8mm}.cover{min-height:100vh}.pillars,.conditions,.info-grid,.signatures{grid-template-columns:1fr}.toolbar{right:8px;bottom:8px}.cover h1{font-size:26pt}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 48px}
 
-/* Tela de preenchimento em identidade MP. */
-body:not(.generated){min-height:100vh;background:var(--navy);color:#f4f6f8}
-.form-screen{display:block;min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(46,90,136,.24),transparent 42%),var(--navy);color:#f4f6f8}
-.form-header,.form-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(24px,calc((100vw - 960px)/2));border-bottom:1px solid #4f7fb355}
-.form-footer{border-top:1px solid #4f7fb355;border-bottom:0;color:#9aa3a8;font-size:12px}
-.form-brand{display:flex;align-items:center;gap:13px}.form-brand .logo-halo{width:54px;height:54px}
-.form-brand strong,.form-brand span{display:block}.form-brand strong{font-size:15px;color:#fff}.form-brand span{font-size:10px;color:#4f7fb3;letter-spacing:1px;font-weight:700}
-.form-tag{border:1px solid #4f7fb355;border-radius:99px;padding:8px 14px;color:#9fb9d9;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.form-shell{width:min(920px,calc(100% - 32px));margin:0 auto;padding:42px 0 52px}
-.form-eyebrow{margin:0 0 8px;color:#4f7fb3;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.form-shell h1{margin:0;color:#fff;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.8px}
-.form-intro{max-width:720px;margin:12px 0 28px;color:#b7c1c8;font-size:14px;line-height:1.6}
-.form-card{margin:0 0 16px;padding:22px 24px;border:1px solid #4f7fb355;border-radius:10px;background:rgba(31,63,91,.72)}
-.form-card h2{margin:0 0 16px;color:#fff;font-size:17px;letter-spacing:0;text-transform:none;border:0;padding:0}
-.form-help{margin:-5px 0 15px;color:#bac4cb;font-size:12px;line-height:1.5}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
-.form-field{display:block;min-width:0}.form-field>span{display:block;margin:0 0 6px;color:#dce4e9;font-size:11px;font-weight:700}.form-field b{color:#9fb9d9}
-.form-field input,.form-field textarea,.service-choice textarea{width:100%;border:1px solid #71889a;border-radius:6px;padding:10px 11px;background:#f8fafb;color:#102b40;font:13px Montserrat,Arial,sans-serif;line-height:1.45}
-.form-field textarea,.service-choice textarea{resize:vertical}.form-field input:focus,.form-field textarea:focus,.service-choice textarea:focus{outline:2px solid #4f7fb3;outline-offset:1px}
-.service-choice{margin:0 0 12px;padding:13px 14px;border:1px solid #4f7fb355;border-radius:7px;background:rgba(15,34,51,.42)}
-.choice-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:#fff;font-size:13px;font-weight:700}.choice-title input{width:17px;height:17px;accent-color:#4f7fb3}
-.service-choice textarea{display:block;background:#f8fafb}.price-entry{padding:12px 14px;margin:0 0 10px;border:1px solid #4f7fb355;border-radius:7px;background:rgba(15,34,51,.42)}
-.price-entry>strong{display:block;margin-bottom:10px;color:#fff;font-size:13px}.conditions-form{margin-top:16px}
-.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.form-actions button{border:0;border-radius:7px;padding:13px 18px;font:700 13px Montserrat,Arial,sans-serif;cursor:pointer}
-.primary-action{background:#2e5a88;color:#fff}.primary-action:hover{background:#4f7fb3}.reset-action{border:1px solid #71889a!important;background:transparent;color:#dce4e9}
-.form-note{margin:12px 0 0;color:#9aa3a8;font-size:11px;line-height:1.5}
-.selection-mark{display:inline-flex;align-items:center;justify-content:center;width:5mm;height:5mm;border:1px solid var(--blue);border-radius:1mm;color:var(--blue);font-size:12pt;font-weight:800;line-height:1}
-.fee-display{display:block;text-align:right;font-weight:700;color:var(--navy)}
-.page{display:none}
-.toolbar{display:none}.generated .toolbar{display:flex}
-.generated .page{display:block}
-.generated .form-screen{display:none}
-.toolbar button{font:700 12px Montserrat,Arial,sans-serif}
+/* ---------- topo / formulário ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);color:#fff;border-radius:20px;padding:26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(38,174,224,.35),transparent 70%)}
+.hero .brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hero img.logo{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(38,174,224,.55))}
+.hero .brand b{font-size:1.25rem;letter-spacing:.14em}
+.hero .brand span{display:block;font-size:.78rem;letter-spacing:.08em;color:#BFE3F5;text-transform:uppercase}
+.hero h1{font-size:1.55rem;line-height:1.25;margin:18px 0 8px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:#D7E8F4;font-size:.95rem;max-width:620px;position:relative;z-index:1}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600;color:#EAF6FD;background:rgba(255,255,255,.07)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.card h2{font-size:1.02rem;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card h2 .num{background:var(--navy);color:#fff;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px}
+label small{font-weight:500;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;font-size:.95rem;background:#FBFCFD;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--cyan);background:#fff}
+.hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+
+.svc{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;transition:border-color .2s,background .2s}
+.svc.on{border-color:var(--cyan);background:var(--cyan-soft)}
+.svc-head{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.svc-head input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.svc-ico{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center}
+.svc-ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-head b{color:var(--navy);font-size:1rem}
+.svc-head p{font-size:.85rem;color:var(--muted)}
+.svc-body{display:none;margin-top:12px}
+.svc.on .svc-body{display:block}
+.blocks-note{font-size:.8rem;color:var(--blue);font-weight:600;margin-top:8px}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.95rem}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;flex:1;justify-content:center;min-width:200px}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn-wa{background:var(--ok);color:#fff}
+.privacy{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
+
+/* ---------- documento gerado ---------- */
+#doc{display:none;margin-top:22px}
+#doc.show{display:block}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
+.cover{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);color:#fff;padding:44px 34px 38px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;right:-90px;bottom:-130px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(38,174,224,.4),transparent 70%)}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.cover .kicker{letter-spacing:.28em;font-size:.75rem;font-weight:700;color:var(--cyan);text-transform:uppercase}
+.cover img.logo{width:84px;height:84px;object-fit:contain;margin:18px 0 6px;filter:drop-shadow(0 0 14px rgba(38,174,224,.6));position:relative;z-index:1}
+.cover h2{font-size:2rem;line-height:1.2;max-width:560px;position:relative;z-index:1}
+.cover h2 em{font-style:normal;color:var(--cyan)}
+.cover .sub{color:#D7E8F4;margin-top:12px;max-width:540px;position:relative;z-index:1}
+.cover .meta{margin-top:26px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 34px;position:relative;z-index:1}
+.cover .meta small{display:block;color:#9FC6E4;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;font-weight:700}
+.cover .meta b{font-size:1.02rem}
+
+.page{padding:30px 34px}
+@media(max-width:560px){.page{padding:24px 18px}.cover{padding:34px 20px 30px}.cover h2{font-size:1.55rem}}
+.eyebrow{letter-spacing:.24em;font-size:.7rem;font-weight:800;color:var(--cyan);text-transform:uppercase}
+.page h3{font-size:1.35rem;color:var(--navy);margin:6px 0 12px;line-height:1.3}
+.page p{margin-bottom:12px;font-size:.97rem}
+.page ul{margin:0 0 14px 4px;list-style:none}
+.page li{padding-left:28px;position:relative;margin-bottom:9px;font-size:.95rem}
+.page li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--cyan-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E5A88' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/9px no-repeat}
+.callout{background:var(--cyan-soft);border-left:5px solid var(--cyan);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:.96rem}
+.callout b{color:var(--navy)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:560px){.kv{grid-template-columns:1fr}}
+.kv div{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:.66rem;font-weight:800;color:var(--muted)}
+.kv b{color:var(--navy)}
+
+.mod{display:flex;gap:16px;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.mod.off{opacity:.55}
+.mod .svc-ico{width:52px;height:52px;border-radius:14px}
+.mod .svc-ico svg{width:28px;height:28px}
+.mod h4{color:var(--navy);font-size:1.08rem}
+.mod p{font-size:.93rem;margin:4px 0 0}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:7px}
+.tag.in{background:#E5F6EC;color:#14713B}
+.tag.out{background:#EEF1F4;color:var(--muted)}
+
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.pillar{background:linear-gradient(160deg,#F8FAFC,#EDF4FA);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pillar svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pillar b{display:block;color:var(--navy);margin:9px 0 5px;font-size:.93rem}
+.pillar p{font-size:.85rem;color:var(--muted);margin:0}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--navy);color:#fff;border-radius:14px;padding:16px;text-align:center}
+.stat b{display:block;font-size:1.45rem;color:var(--cyan);line-height:1.15}
+.stat span{font-size:.76rem;color:#C9DEEE}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.two h5{color:var(--navy);font-size:.95rem;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.two h5 svg{width:19px;height:19px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 13px;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em}
+th:first-child{border-radius:11px 0 0 0}th:last-child{border-radius:0 11px 0 0}
+td{padding:11px 13px;border-bottom:1px solid var(--line)}
+td.val,th.val{text-align:right;font-weight:700;color:var(--navy)}
+tr.total td{background:var(--cyan-soft);font-weight:800;color:var(--navy);border-bottom:0}
+.steps{counter-reset:st;list-style:none;margin:8px 0 14px}
+.steps li{counter-increment:st;padding-left:46px;min-height:34px}
+.steps li::before{content:counter(st);background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:800;font-size:.9rem;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;left:0;top:0}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+@media(max-width:560px){.sign{grid-template-columns:1fr}}
+.sign div{border-top:2px solid var(--navy);padding-top:9px;font-size:.88rem}
+.sign b{color:var(--navy);display:block}
+.foot{padding:14px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);letter-spacing:.05em}
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+
 @media print{
- .toolbar,.screen-only{display:none!important}
- body:not(.generated) .form-screen{display:block!important}
- body:not(.generated) .page{display:none!important}
- .generated .form-screen{display:none!important}
- .generated .page{display:block!important}
+  @page{margin:11mm}
+  body{background:#fff}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #doc{display:block!important;margin:0}
+  .sheet{box-shadow:none;border:0;border-radius:0;margin:0;page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+  .cover,.stat,th,.pillar,.callout,.kv div,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mod,.pillar,.stat,.callout,table,.sign{page-break-inside:avoid}
 }
-@media screen and (max-width:800px){.form-header,.form-footer{padding:12px 16px}.form-tag{font-size:9px}.form-shell{padding:30px 0 38px}.form-card{padding:18px 16px}.form-grid{grid-template-columns:1fr}.form-footer{align-items:flex-start;flex-direction:column}}
-
 </style>
 </head>
 <body>
-<div class="form-screen" id="form-screen">
-  <header class="form-header"><div class="form-brand"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div><div><strong>MP Serviços</strong><span>Síndico Profissional</span></div></div><span class="form-tag">Gerador de proposta</span></header>
-  <main class="form-shell">
-    <p class="form-eyebrow">Proposta comercial</p>
-    <h1>Preencha os dados da proposta</h1>
-    <p class="form-intro">Complete os campos nesta tela. Ao gerar a proposta, os dados serão organizados no documento pronto para revisar e imprimir.</p>
-    <form id="proposal-form">
-      <section class="form-card"><h2>1. Condomínio e proposta</h2>
-        <div class="form-grid">
-          <label class="form-field"><span>Nome completo do condomínio <b>*</b></span><input id="condo" required autocomplete="organization" placeholder="Ex.: Condomínio Residencial ..."></label>
-          <label class="form-field"><span>Endereço do condomínio</span><input id="address" placeholder="Rua, número, bairro, cidade/UF"></label>
-          <label class="form-field"><span>Representante e função <b>*</b></span><input id="representative" required placeholder="Nome — síndico(a), conselho, etc."></label>
-          <label class="form-field"><span>Data da proposta <b>*</b></span><input id="proposal-date" type="date" required></label>
-          <label class="form-field"><span>Cidade / local</span><input id="city" value="Manaus/AM"></label>
-          <label class="form-field"><span>Contato do prestador — telefone</span><input id="provider-phone" value="(92) 98553-7155" autocomplete="tel"></label>
-          <label class="form-field"><span>Contato do prestador — e-mail</span><input id="provider-email" type="email" value="mpsmdem@gmail.com" autocomplete="email"></label>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h.01M12 11h.01M12 15h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.7.2 4.7 1.7 5.4 4.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11h5M11 8.5v5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0z"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-3 3 1.7 1.7 3-3a4 4 0 0 1-5.2 5.1L7 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5l-4.2-2.3a1.8 1.8 0 0 1 1.7-3.1L8 8.4V5.5a1.7 1.7 0 0 1 3.4 0V5a1.7 1.7 0 0 1 3.4 0v.5a1.7 1.7 0 0 1 3.4 0V11c0 5-3.4 9-8.2 9S4.6 17.4 3.4 14.6L2.2 11.8A1.8 1.8 0 0 1 5 9.9z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <section class="no-print" id="form-screen">
+    <div class="hero">
+      <div class="brand">
+        <img class="logo" src="https://mpservicosam.com.br/logo.png" alt="MP Serviços" onerror="this.style.display='none'">
+        <div><b>MP SERVIÇOS</b><span>Síndico Profissional · Manaus/AM</span></div>
+      </div>
+      <h1>Gerar proposta <em>direto do celular</em></h1>
+      <p>Escolha um ou mais serviços: cada um liga os blocos dele na proposta — referências, escopo, forma de trabalho, investimento e condições. Gestão ágil, sem abrir o notebook.</p>
+      <div class="chips"><span class="chip">Síndico Profissional</span><span class="chip">Assessoria Condominial</span><span class="chip">Diagnóstico e Plano de Ação</span></div>
+    </div>
+
+    <form id="proposal-form" novalidate>
+      <div class="card">
+        <h2><span class="num">1</span> Condomínio e proposta</h2>
+        <div class="grid">
+          <div class="full"><label for="condo">Nome do condomínio *</label><input id="condo" required placeholder="Ex.: Residencial Efhraim" autocomplete="off"></div>
+          <div><label for="representative">Representante / função <small>(opcional)</small></label><input id="representative" placeholder="Ex.: Conselho Fiscal" autocomplete="off"></div>
+          <div><label for="units">Unidades <small>(para valor por unidade)</small></label><input id="units" inputmode="numeric" placeholder="Ex.: 24" autocomplete="off"></div>
+          <div><label for="proposal-date">Data da proposta</label><input id="proposal-date" type="date"></div>
+          <div><label for="presence">Presença programada <small>(síndico/assessoria)</small></label><input id="presence" placeholder="Ex.: terça-feira, 8h às 15h" autocomplete="off"></div>
         </div>
-      </section>
+      </div>
 
-      <section class="form-card"><h2>2. Modalidade e escopo</h2>
-        <p class="form-help">Selecione ao menos uma modalidade. As modalidades selecionadas também serão incluídas na tabela de investimento.</p>
-        <div class="service-choice"><label class="choice-title"><input type="checkbox" id="service-0"><span>Síndico profissional</span></label><textarea id="scope-0" rows="2" placeholder="Escopo específico, alçadas e frequência de atendimento"></textarea></div>
-        <div class="service-choice"><label class="choice-title"><input type="checkbox" id="service-1"><span>Assessoria condominial</span></label><textarea id="scope-1" rows="2" placeholder="Temas prioritários e horas de atendimento"></textarea></div>
-        <div class="service-choice"><label class="choice-title"><input type="checkbox" id="service-2"><span>Diagnóstico e plano de ação</span></label><textarea id="scope-2" rows="2" placeholder="Áreas, período analisado e entregáveis"></textarea></div>
-        <label class="form-field"><span>Entregas previstas</span><textarea id="deliverables" rows="3" placeholder="Ex.: relatório mensal, painel de indicadores, plano de manutenção..."></textarea></label>
-      </section>
+      <div class="card">
+        <h2><span class="num">2</span> Serviços propostos</h2>
 
-      <section class="form-card"><h2>3. Investimento e condições</h2>
-        <p class="form-help">Informe o valor e a periodicidade de cada modalidade selecionada. Nenhum valor será presumido.</p>
-        <div class="price-entry"><strong>Síndico profissional</strong><div class="form-grid"><label class="form-field"><span>Periodicidade</span><input id="period-0" value="Mensal"></label><label class="form-field"><span>Valor (R$)</span><input id="fee-0" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label></div></div>
-        <div class="price-entry"><strong>Assessoria condominial</strong><div class="form-grid"><label class="form-field"><span>Periodicidade</span><input id="period-1" value="Mensal"></label><label class="form-field"><span>Valor (R$)</span><input id="fee-1" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label></div></div>
-        <div class="price-entry"><strong>Diagnóstico e plano de ação</strong><div class="form-grid"><label class="form-field"><span>Periodicidade</span><input id="period-2" value="Por projeto"></label><label class="form-field"><span>Valor (R$)</span><input id="fee-2" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label></div></div>
-        <div class="form-grid conditions-form">
-          <label class="form-field"><span>Forma e data de pagamento</span><input id="payment" placeholder="A definir"></label>
-          <label class="form-field"><span>Início previsto</span><input id="start-date" placeholder="A definir após aprovação"></label>
-          <label class="form-field"><span>Validade da proposta</span><input id="validity" placeholder="Prazo de validade"></label>
-          <label class="form-field"><span>Despesas reembolsáveis / custos externos</span><input id="expenses" placeholder="Informar regra ou escrever Não aplicável"></label>
+        <div class="svc" id="svc-sindico">
+          <label class="svc-head" for="service-sindico">
+            <input type="checkbox" id="service-sindico">
+            <span class="svc-ico"><svg><use href="#i-building"/></svg></span>
+            <span><b>Síndico Profissional</b><p>Gestão completa: administrativa, financeira e operacional, com representação legal.</p></span>
+          </label>
+          <div class="svc-body grid">
+            <div><label for="fee-sindico">Valor (R$) *</label><input id="fee-sindico" inputmode="decimal" placeholder="Ex.: 2.880,00" autocomplete="off"></div>
+            <div><label for="period-sindico">Periodicidade</label>
+              <select id="period-sindico"><option>Mensal</option><option>Anual</option></select></div>
+            <p class="blocks-note full">Liga: Referências · Escopo esperado · Forma de trabalho · Escopo financeiro da remuneração · Condições de contratação</p>
+          </div>
         </div>
-      </section>
 
-      <section class="form-card"><h2>4. Início e aceite</h2>
-        <label class="form-field"><span>Documentos e informações iniciais</span><textarea id="documents" rows="3" placeholder="Ex.: convenção, regimento, orçamento, balancetes, contratos..."></textarea></label>
-        <label class="form-field"><span>Nome do representante para o aceite</span><input id="acceptance-name" placeholder="Se diferente do representante informado acima"></label>
-      </section>
-      <div class="form-actions"><button class="primary-action" type="submit">Gerar proposta para revisão</button><button class="reset-action" type="reset">Limpar preenchimento</button></div>
-      <p class="form-note">A proposta gerada é editável apenas por meio deste formulário. Revise escopo, valores e condições antes de imprimir.</p>
+        <div class="svc" id="svc-assessoria">
+          <label class="svc-head" for="service-assessoria">
+            <input type="checkbox" id="service-assessoria">
+            <span class="svc-ico"><svg><use href="#i-chart"/></svg></span>
+            <span><b>Assessoria Condominial</b><p>Apoio técnico e financeiro ao síndico morador, sem tirar a autonomia dele.</p></span>
+          </label>
+          <div class="svc-body grid">
+            <div><label for="fee-assessoria">Valor (R$) *</label><input id="fee-assessoria" inputmode="decimal" placeholder="Ex.: 1.500,00" autocomplete="off"></div>
+            <div><label for="period-assessoria">Periodicidade</label>
+              <select id="period-assessoria"><option>Mensal</option><option>Anual</option></select></div>
+            <p class="blocks-note full">Liga: Referências · Frentes de apoio · Forma de trabalho · Investimento e entregáveis · Condições</p>
+          </div>
+        </div>
+
+        <div class="svc" id="svc-diagnostico">
+          <label class="svc-head" for="service-diagnostico">
+            <input type="checkbox" id="service-diagnostico">
+            <span class="svc-ico"><svg><use href="#i-search"/></svg></span>
+            <span><b>Diagnóstico e Plano de Ação</b><p>Projeto com começo, meio e fim: análise completa e plano priorizado.</p></span>
+          </label>
+          <div class="svc-body grid">
+            <div><label for="fee-diagnostico">Valor do projeto (R$) *</label><input id="fee-diagnostico" inputmode="decimal" placeholder="Ex.: 3.500,00" autocomplete="off"></div>
+            <div><label for="period-diagnostico">Forma</label>
+              <select id="period-diagnostico"><option>Valor único</option><option>Parcelado</option><option>Mensal</option></select></div>
+            <p class="blocks-note full">Liga: Referências · O que será analisado · Etapas e prazo · Investimento do projeto · Condições</p>
+          </div>
+        </div>
+        <p class="hint">Nenhum valor é presumido: o preço vem da sua matriz — aqui você só emite o documento.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> Condições</h2>
+        <div class="grid">
+          <div><label for="payment">Forma de pagamento</label><input id="payment" placeholder="Ex.: Pix, até o dia 10" autocomplete="off"></div>
+          <div><label for="start-date">Início previsto <small>(opcional)</small></label><input id="start-date" placeholder="Ex.: após aprovação em assembleia" autocomplete="off"></div>
+          <div><label for="validity">Validade da proposta (dias)</label><input id="validity" inputmode="numeric" value="15" autocomplete="off"></div>
+          <div><label for="notes">Observação ao condomínio <small>(opcional)</small></label><input id="notes" placeholder="Ex.: prioridades ouvidas na visita" autocomplete="off"></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Gerar proposta</button>
+          <button type="button" class="btn-ghost" id="clear-all">Limpar tudo</button>
+        </div>
+        <p class="privacy">Nada é salvo neste aparelho: gerou, enviou, limpou.</p>
+      </div>
     </form>
-  </main>
-  <footer class="form-footer"><div class="form-brand"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div><div><strong>MP Serviços</strong><span>Gestão com método e rigor</span></div></div><span>Manaus/AM · (92) 98553-7155</span></footer>
+  </section>
+
+  <main id="doc" aria-live="polite"></main>
 </div>
-<!-- Biblioteca padrão dos documentos MP: ícones Lucide em SVG inline, traço 1.8 e pontas arredondadas. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
-</defs></svg>
-<div class="toolbar screen-only"><button id="edit-proposal" class="secondary" type="button">Voltar para edição</button><button id="print-proposal" type="button">Imprimir / PDF</button></div>
-
-<section class="page cover">
-  <!-- ÁREA RESERVADA PARA INSERÇÃO POSTERIOR DA LOGO APROVADA; manter dimensões e posição. -->
-  <div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div>
-  <div class="cover-label">Proposta de serviços</div>
-  <h1>Gestão condominial com <span>método e transparência</span></h1>
-  <p class="cover-lead">Uma proposta de atuação construída para a realidade do condomínio, com rigor financeiro, organização operacional e prestação de contas clara.</p>
-  <div class="cover-client"><small>Proposta para</small><strong class="edit">[Nome do condomínio]</strong></div>
-  <div class="cover-meta"><span>MP Serviços · Administração condominial</span><span class="edit">[Manaus/AM · data]</span></div>
-</section>
-
-<section class="page">
-  <header class="page-head"><div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div><div class="head-label">Proposta de serviços<br>MP Serviços</div></header>
-  <div class="kicker">01 · Apresentação</div><h2>Uma gestão profissional, orientada por dados</h2><div class="rule"></div>
-  <p class="lead">Ao(À) <span class="edit token">[Nome do(a) síndico(a) ou representante]</span>,<br><span class="edit token">[Nome do condomínio]</span></p>
-  <p>Apresento esta proposta para apoiar a administração do condomínio com processos claros, controles financeiros consistentes e acompanhamento da operação. O trabalho parte das necessidades e prioridades definidas com a sindicância e os representantes do condomínio.</p>
-  <p>A experiência em gestão administrativa, financeira, controladoria e auditoria sustenta uma atuação voltada à previsibilidade, à conservação patrimonial e à transparência nas decisões e na prestação de contas.</p>
-  <div class="info-grid">
-    <div class="info"><span class="field-label">Condomínio</span><strong class="edit">[Nome completo]</strong></div>
-    <div class="info"><span class="field-label">Endereço</span><strong class="edit">[Endereço do condomínio]</strong></div>
-    <div class="info"><span class="field-label">Representante</span><strong class="edit">[Nome e função]</strong></div>
-    <div class="info"><span class="field-label">Data da proposta</span><strong class="edit">[DD/MM/AAAA]</strong></div>
-  </div>
-  <div class="note"><b>Premissa de trabalho.</b> O escopo final, os limites de autoridade, a rotina de atendimento e os indicadores serão acordados com o condomínio antes do início da prestação dos serviços.</div>
-  <p>O objetivo desta proposta é apresentar modalidades de atuação e registrar campos para definição conjunta do escopo, dos valores e das condições comerciais.</p>
-<footer class="page-no"><span>MP SERVIÇOS · PROPOSTA COMERCIAL - https://mpservicosam.com.br</span><span>02 / 06</span></footer>
-</section>
-
-<section class="page">
-  <header class="page-head"><div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div><div class="head-label">Escopo de atuação<br>MP Serviços</div></header>
-  <div class="kicker">02 · Modalidades</div><h2>Serviços propostos</h2><div class="rule"></div>
-<p class="lead">Modalidade(s) objeto da contratação com escopo ajustado à realidade do condomínio.</p>
-  <div class="service"><span class="selection-mark service-mark" aria-hidden="true">☐</span><div><h3><svg class="icon"><use href="#i-building"/></svg>Síndico profissional</h3><p>Assunção da gestão administrativa, financeira e operacional do condomínio, com representação nos limites definidos em contrato, convenção e deliberações aplicáveis.</p><small>Escopo específico, alçadas e frequência: <span class="edit token">[preencher]</span></small></div></div>
-  <div class="service"><span class="selection-mark service-mark" aria-hidden="true">☐</span><div><h3><svg class="icon"><use href="#i-chart"/></svg>Assessoria condominial</h3><p>Apoio técnico e financeiro à sindicância, com organização de controles, análise de despesas, estruturação de rotinas e implantação de processos.</p><small>Temas prioritários e horas de atendimento: <span class="edit token">[preencher]</span></small></div></div>
-  <div class="service"><span class="selection-mark service-mark" aria-hidden="true">☐</span><div><h3><svg class="icon"><use href="#i-shield"/></svg>Diagnóstico e plano de ação</h3><p>Avaliação delimitada da situação atual, incluindo análise de contratos, finanças e infraestrutura, seguida de recomendações priorizadas.</p><small>Áreas, período analisado e entregáveis: <span class="edit token">[preencher]</span></small></div></div>
-  <div class="note"><b>Delimitação necessária.</b> A proposta não presume poderes de representação, aprovação de despesas ou execução de obras. Esses limites devem ser definidos formalmente com o condomínio.</div>
-<footer class="page-no"><span>MP SERVIÇOS · PROPOSTA COMERCIAL - https://mpservicosam.com.br</span><span>03 / 06</span></footer>
-</section>
-
-<section class="page">
-  <header class="page-head"><div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div><div class="head-label">Método e entregas<br>MP Serviços</div></header>
-  <div class="kicker">03 · Método</div><h2>Os cinco pilares da gestão</h2><div class="rule"></div>
-  <p class="lead">A atuação combina planejamento, rotina de acompanhamento e registro das decisões, com entregas ajustadas ao escopo contratado.</p>
-  <div class="pillars">
-    <div class="pillar"><b>1. Gestão financeira e orçamentária</b><span>Planejamento orçamentário, acompanhamento de arrecadação e despesas, segregação de fundos com destinação específica e relatórios financeiros compreensíveis.</span></div>
-    <div class="pillar"><b>2. Patrimônio e infraestrutura</b><span>Planejamento preventivo de manutenção, revisão de contratos e acompanhamento de cotações, respeitando aprovações e orçamento do condomínio.</span></div>
-    <div class="pillar"><b>3. Operação e pessoas</b><span>Organização de rotinas, fluxos de atendimento, checklists e acompanhamento da execução de serviços por equipes e fornecedores.</span></div>
-    <div class="pillar"><b>4. Segurança e convivência</b><span>Acompanhamento das condições de sistemas de segurança e áreas comuns, com registro de pendências e encaminhamento de ações.</span></div>
-    <div class="pillar"><b>5. Governança e transparência</b><span>Organização documental e rastreabilidade das decisões, observando convenção, regimento, deliberações e legislação aplicável.</span></div>
-    <div class="pillar"><b>Ferramentas de gestão</b><span>Relatórios visuais, planilhas e ferramentas digitais para dar visibilidade a indicadores, tarefas e prestação de contas.</span></div>
-  </div>
-  <div class="note"><b>Entregas a confirmar no escopo:</b> <span class="edit token">[relatório mensal, painel de indicadores, plano de manutenção, matriz de contratos ou outras entregas]</span>.</div>
-<footer class="page-no"><span>MP SERVIÇOS · PROPOSTA COMERCIAL - https://mpservicosam.com.br</span><span>04 / 06</span></footer>
-</section>
-
-<section class="page">
-  <header class="page-head"><div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div><div class="head-label">Investimento e condições<br>MP Serviços</div></header>
-  <div class="kicker">04 · Condições comerciais</div><h2>Investimento proposto</h2><div class="rule"></div>
-  <p class="lead">Selecione os itens contratados e preencha os valores acordados. O total considera apenas linhas selecionadas e preenchidas.</p>
-  <table>
-    <thead><tr><th style="width:11mm">Incluir</th><th>Serviço</th><th style="width:30mm">Periodicidade</th><th style="width:35mm;text-align:right">Valor (R$)</th></tr></thead>
-    <tbody>
-      <tr class="fee-row"><td class="center"><span class="selection-mark fee-mark" aria-hidden="true">☐</span></td><td>Síndico profissional</td><td><span class="edit-cell">[definir]</span></td><td><span class="fee-display">—</span></td></tr>
-      <tr class="fee-row"><td class="center"><span class="selection-mark fee-mark" aria-hidden="true">☐</span></td><td>Assessoria condominial</td><td><span class="edit-cell">[definir]</span></td><td><span class="fee-display">—</span></td></tr>
-      <tr class="fee-row"><td class="center"><span class="selection-mark fee-mark" aria-hidden="true">☐</span></td><td>Diagnóstico e plano de ação</td><td><span class="edit-cell">[definir]</span></td><td><span class="fee-display">—</span></td></tr>
-    </tbody>
-  </table>
-  <div class="money-box"><span>Valores agrupados por periodicidade</span><strong id="total">—</strong></div>
-  <div class="conditions" style="margin-top:7mm">
-    <div class="condition"><b>Forma e data de pagamento</b><p class="edit token">[Preencher]</p></div>
-    <div class="condition"><b>Início previsto</b><p class="edit token">[Preencher após aprovação]</p></div>
-    <div class="condition"><b>Validade desta proposta</b><p class="edit token">[Definir prazo]</p></div>
-    <div class="condition"><b>Despesas reembolsáveis / custos externos</b><p class="edit token">[Definir se aplicável e o procedimento de aprovação]</p></div>
-  </div>
-  <p class="disclaimer">Valores, tributos, reajustes, despesas, prazos e condições de encerramento devem ser revisados e formalizados antes da assinatura. Nenhum valor ou prazo foi presumido nesta proposta.</p>
-<footer class="page-no"><span>MP SERVIÇOS · PROPOSTA COMERCIAL - https://mpservicosam.com.br</span><span>05 / 06</span></footer>
-</section>
-
-<section class="page">
-  <header class="page-head"><div class="logo-slot" aria-label="Logo MP Serviços"><div class="logo-halo"><img src="https://mpsmdem-estrela.github.io/MP_Servicos/logo.png" alt="MP Serviços"></div></div><div class="head-label">Aprovação e contato<br>MP Serviços</div></header>
-  <div class="kicker">05 · Próximos passos</div><h2>Alinhamento, aprovação e início</h2><div class="rule"></div>
-  <ol class="steps">
-    <li><b>Validar escopo e prioridades</b><span>Confirmar modalidade, entregas, frequência de atendimento, interlocutores e limites de atuação.</span></li>
-    <li><b>Formalizar condições comerciais</b><span>Preencher investimento, forma de pagamento, prazos, despesas e demais condições negociadas.</span></li>
-    <li><b>Formalizar a contratação</b><span>Registrar responsabilidades, poderes, rotina de prestação de contas e regras de aprovação em instrumento próprio.</span></li>
-    <li><b>Realizar a reunião de início</b><span>Reunir documentos essenciais, definir canais de comunicação e estabelecer o plano de trabalho inicial.</span></li>
-  </ol>
-  <div class="note"><b>Documentos e informações iniciais:</b> <span class="edit token">[convenção, regimento interno, orçamento vigente, balancetes, contratos, calendário de obrigações e contatos autorizados — ajustar ao escopo]</span>.</div>
-  <h3 style="margin-top:8mm">Aceite da proposta</h3>
-  <p>O aceite abaixo registra a intenção de prosseguir com a contratação nos termos preenchidos e revisados pelas partes. A prestação de serviços começa após a formalização contratual aplicável.</p>
-  <div class="signatures">
-<div class="signature"><strong>Michell Patrick S. M.</strong><span class="sign-date">[Data da proposta]</span> — Nome e assinatura do prestador</div>
-<div class="signature"><strong class="sign-rep">[Representante e função]</strong><span class="condo-name">[Nome do condomínio]</span> · <span class="sign-date-condo">[Data da proposta]</span></div>
-  </div>
-  <div class="contact-card">
-    <strong>Michell Patrick de Souza Moraes</strong>
-    <p>Síndico Profissional &amp; Assessor Condominial</p>
-    <p class="provider-contact">Manaus/AM · (92) 98553-7155</p>
-    <p class="provider-email">mpsmdem@gmail.com · https://mpservicosam.com.br</p>
-  </div>
-<footer class="page-no"><span>MP SERVIÇOS · PROPOSTA COMERCIAL - https://mpservicosam.com.br</span><span>06 / 06</span></footer>
-</section>
 
 <script>
-(() => {
-  const form = document.getElementById('proposal-form');
-  const pages = [...document.querySelectorAll('.page')];
-  const $ = (selector, root=document) => root.querySelector(selector);
-  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-  const value = id => document.getElementById(id).value.trim();
-  const text = (el, content) => { if (el) el.textContent = content; };
-  const fallback = (id, replacement='[A definir]') => value(id) || replacement;
-  const formatDate = raw => raw ? new Date(raw + 'T12:00:00').toLocaleDateString('pt-BR') : '[Data a definir]';
-  const money = raw => Number(raw).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const selected = [0,1,2].map(i => document.getElementById(`service-${i}`).checked);
-    if (!selected.some(Boolean)) { alert('Selecione ao menos uma modalidade de serviço.'); return; }
-    for (let i=0;i<3;i++) {
-      if (selected[i] && document.getElementById(`fee-${i}`).value === '') {
-        alert('Informe o valor da modalidade selecionada: ' + ['Síndico profissional','Assessoria condominial','Diagnóstico e plano de ação'][i] + '.');
-        document.getElementById(`fee-${i}`).focus(); return;
-      }
-    }
-    const condo = fallback('condo');
-    const rep = fallback('representative');
-    const date = formatDate(value('proposal-date'));
-    const city = fallback('city','Manaus/AM');
-
-    text($('.cover-client strong', pages[0]), condo);
-    text($('.cover-meta .edit', pages[0]), `${city} · ${date}`);
-
-    const recipient = $$('.lead .edit', pages[1]);
-    text(recipient[0], rep); text(recipient[1], condo);
-    const details = $$('.info-grid .edit', pages[1]);
-    text(details[0], condo);
-    text(details[1], fallback('address','[Endereço a definir]'));
-    text(details[2], rep);
-    text(details[3], date);
-
-    $$('.service', pages[2]).forEach((service,i) => {
-      text($('.service-mark',service), selected[i] ? '✓' : '');
-      text($('.service small .edit',service), selected[i] ? fallback(`scope-${i}`,'[Escopo a definir com o condomínio]') : 'Não incluído nesta proposta.');
-    });
-    text($('.note .edit',pages[3]), fallback('deliverables','[Entregas a definir]'));
-
-    const priceRows = $$('.fee-row',pages[4]);
-    for (let i=0;i<3;i++) {
-      const row = priceRows[i];
-      const amount = document.getElementById(`fee-${i}`).value;
-      text($('.fee-mark',row), selected[i] ? '✓' : '');
-      text($('.edit-cell',row), selected[i] ? fallback(`period-${i}`) : '—');
-      text($('.fee-display',row), selected[i] ? money(amount) : '—');
-    }
-    const total = selected.reduce((sum,on,i) => sum + (on ? Number(document.getElementById(`fee-${i}`).value || 0) : 0),0);
-    const grouped = {};
-    for (let i=0;i<3;i++) if (selected[i]) {
-      const period = fallback(`period-${i}`,'Periodicidade a definir');
-      grouped[period] = (grouped[period] || 0) + Number(document.getElementById(`fee-${i}`).value || 0);
-    }
-    text($('#total',pages[4]), Object.entries(grouped).map(([period,sum]) => `${money(sum)} / ${period}`).join(' · '));
-    text($('.lead',pages[4]), 'Os valores abaixo correspondem às modalidades selecionadas e estão agrupados por periodicidade.');
-    const terms = $$('.condition p',pages[4]);
-    ['payment','start-date','validity','expenses'].forEach((id,i) => text(terms[i],fallback(id)));
-
-    text($('.note .edit',pages[5]), fallback('documents','[Documentos a confirmar]'));
-    text($('.sign-rep',pages[5]), rep);
-    text($('.condo-name',pages[5]), condo);
-    text($('.sign-date',pages[5]), date);
-    text($('.sign-date-condo',pages[5]), date);
-    const contact = $('.provider-contact',pages[5]);
-    text(contact, `${city} · ${fallback('provider-phone','[Telefone a definir]')}`);
-    text($('.provider-email',pages[5]), `${fallback('provider-email','[E-mail a definir]')} · https://mpservicosam.com.br`);
-
-    document.body.classList.add('generated');
-    window.scrollTo({top:0,behavior:'smooth'});
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function parseMoney(s){
+  if(!s) return NaN;
+  const clean = String(s).replace(/[^\d.,]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");
+  return parseFloat(clean);
+}
+const SERVICES = [
+  {key:"sindico", icon:"i-building", name:"Síndico Profissional",
+   short:"Assunção da gestão administrativa, financeira e operacional do condomínio, com representação legal nos limites da convenção, do regimento e das deliberações da assembleia."},
+  {key:"assessoria", icon:"i-chart", name:"Assessoria Condominial",
+   short:"Apoio técnico e financeiro ao síndico morador: controles, cobrança, contratos e prestação de contas organizados com método — a representação legal continua sendo do síndico eleito."},
+  {key:"diagnostico", icon:"i-search", name:"Diagnóstico e Plano de Ação",
+   short:"Avaliação delimitada da situação atual — finanças, contratos, infraestrutura e governança — com relatório e plano de ação priorizado para o conselho decidir com critério."}
+];
+SERVICES.forEach(s=>{
+  $("service-"+s.key).addEventListener("change",e=>{
+    $("svc-"+s.key).classList.toggle("on",e.target.checked);
   });
+});
+$("proposal-date").value = new Date().toISOString().slice(0,10);
+$("clear-all").addEventListener("click",()=>{
+  $("proposal-form").reset();
+  $("proposal-date").value = new Date().toISOString().slice(0,10);
+  $("validity").value = "15";
+  SERVICES.forEach(s=>$("svc-"+s.key).classList.remove("on"));
+  $("doc").classList.remove("show"); $("doc").innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 
-  $('#edit-proposal').addEventListener('click', () => {
-    document.body.classList.remove('generated');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-  $('#print-proposal').addEventListener('click', () => window.print());
-  form.addEventListener('reset', () => {
-    setTimeout(() => { document.body.classList.remove('generated'); window.scrollTo({top:0,behavior:'smooth'}); }, 0);
-  });
-})();
+function referencesBlock(){
+  return `<section class="sheet"><div class="page">
+    <div class="eyebrow">Referências</div>
+    <h3>Experiência comprovada, em números</h3>
+    <p>Sou <b>Michell Patrick de Souza Moraes</b>, administrador com MBA em Controladoria e Auditoria, curso presencial de síndico profissional em São Paulo (2018, 72h) e mais de 20 anos em gestão financeira, controladoria e auditoria — indústria (Moto Honda, Hitachi Astemo) e terceiro setor.</p>
+    <div class="stats">
+      <div class="stat"><b>416</b><span>apartamentos geridos no Antúrio · 13 blocos · 4 anos</span></div>
+      <div class="stat"><b>R$ 36 mil</b><span>economizados por ano em contratos</span></div>
+      <div class="stat"><b>100%</b><span>dos blocos com CFTV e 13 blocos impermeabilizados</span></div>
+      <div class="stat"><b>+R$ 30 mi</b><span>aplicados no terceiro setor, com auditorias aprovadas</span></div>
+      <div class="stat"><b>148</b><span>prestações de contas aprovadas · 10 auditorias externas</span></div>
+      <div class="stat"><b>20+ anos</b><span>de finanças, contratos e governança</span></div>
+    </div>
+    <p>Não trabalho com achismos: cada decisão tem método, lastro técnico e respaldo documental — convenção, regimento, atas e legislação cruzados antes de agir. Currículo completo e portfólio de gestão estão disponíveis em <b>mpservicosam.com.br</b> e podem ser apresentados presencialmente ao conselho.</p>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>mpservicosam.com.br</span></div></section>`;
+}
+
+function sindicoBlocks(d){
+  const pres = d.presence ? esc(d.presence) : "dia fixo semanal combinado com o conselho";
+  return `<section class="sheet"><div class="page">
+    <div class="eyebrow">Síndico Profissional</div>
+    <h3>Escopo esperado da atuação</h3>
+    <div class="two">
+      <div><h5><svg><use href="#i-building"/></svg>Gestão administrativa</h5>
+        <ul><li>Coordenação das rotinas e fiscalização rigorosa de terceirizados e funcionários (portaria, limpeza, conservação e segurança)</li>
+        <li>Gestão de contratos e fornecedores, com cotações registradas e revisão periódica</li>
+        <li>Licenças, AVCB, outorgas e documentação técnica em dia, prevenindo riscos e sanções</li>
+        <li>Organização documental: convenção, regimento, atas e pasta do condomínio rastreáveis</li></ul></div>
+      <div><h5><svg><use href="#i-wallet"/></svg>Gestão financeira</h5>
+        <ul><li>Fluxo de caixa acompanhado e orçamento anual construído com o conselho</li>
+        <li>Cobrança ativa da inadimplência dentro dos prazos, sem perder recebíveis</li>
+        <li>Taxa extra e fundo de reserva como verbas carimbadas, rastreáveis até o último centavo</li>
+        <li>Prestação de contas mensal clara, com relatórios visuais que qualquer morador entende</li></ul></div>
+      <div><h5><svg><use href="#i-tools"/></svg>Gestão operacional</h5>
+        <ul><li>Vistoria programada das áreas comuns e manutenção preventiva com cronograma</li>
+        <li>Fiscalização de obras e serviços com registro fotográfico e relatório de progresso</li>
+        <li>Identificação precoce de problemas estruturais, antes de virarem gasto emergencial</li></ul></div>
+      <div><h5><svg><use href="#i-users"/></svg>Relacionamento e assembleias</h5>
+        <ul><li>Canal direto no WhatsApp, mediação de conflitos e comunicação transparente</li>
+        <li>Assembleias preparadas e conduzidas, com deliberações cumpridas e registradas</li>
+        <li>Emissão de comunicados e circulares internas</li></ul></div>
+    </div>
+  </div><div class="foot"><span>MP SERVIÇOS · SÍNDICO PROFISSIONAL</span><span>Escopo esperado da atuação</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">Síndico Profissional</div>
+    <h3>Forma de trabalho</h3>
+    <div class="callout">Síndico profissional não é plantão permanente nem vizinho disponível a qualquer hora. É <b>gestão com dia, hora, rotina e prestação de contas</b> — vocês sempre sabem quando estou, o que foi feito e quanto custou.</div>
+    <ul>
+      <li><b>Presença programada:</b> ${pres}, no condomínio — vistoria, equipe, moradores e pendências. A frequência é dimensionada ao porte e registrada em contrato.</li>
+      <li><b>Gestão remota nos demais dias:</b> pagamentos, cobrança, fornecedores e documentos em rotina semanal registrada.</li>
+      <li><b>Urgência com regra:</b> emergência (água, segurança, equipe) tem retorno imediato no WhatsApp e ida ao local se necessário; demandas comuns, resposta em até 1 dia útil; o que não é urgência entra na pauta do dia fixo.</li>
+      <li><b>Assembleias:</b> presença nas ordinárias e extraordinárias, com preparação prévia de relatórios e prestação de contas.</li>
+      <li><b>Ferramentas:</b> dashboards de prestação de contas, planilhas avançadas e controles digitais próprios — tecnologia a serviço da transparência.</li>
+    </ul>
+    <h3 style="margin-top:22px">Controles de confiança</h3>
+    <div class="callout"><b>Não peço que confiem em mim. Peço que confiram comigo, todo mês.</b></div>
+    <ul>
+      <li><b>Nenhum pagamento sai só com a minha assinatura:</b> borderô de pagamentos aprovado por um conselheiro antes de pagar; validação dupla no banco, quando disponível.</li>
+      <li><b>Conselho com acesso de consulta</b> à conta: saldo e extrato visíveis a qualquer momento.</li>
+      <li><b>Prestação de contas mensal</b> simples: saldo, inadimplência, o que foi pago e o que vem no mês seguinte — sem esperar a assembleia anual.</li>
+      <li><b>Reunião mensal com o conselho</b> para decidir junto, preservando a autonomia do condomínio.</li>
+    </ul>
+  </div><div class="foot"><span>MP SERVIÇOS · SÍNDICO PROFISSIONAL</span><span>Forma de trabalho</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">Síndico Profissional</div>
+    <h3>Escopo financeiro da remuneração</h3>
+    <div class="two">
+      <div><h5><svg><use href="#i-shield"/></svg>Incluído na remuneração</h5>
+        <ul><li>Gestão administrativa, financeira e operacional completa</li>
+        <li>Presença programada e gestão remota, como descrito</li>
+        <li>Fiscalização de contratos, funcionários e terceirizados</li>
+        <li>Prestação de contas mensal com relatórios visuais</li>
+        <li>Convocação e condução de assembleias ordinárias</li>
+        <li>Atendimento aos condôminos nos canais e horários combinados</li>
+        <li>Comunicados, circulares e controles internos de rotina</li>
+        <li>Gestão da manutenção preventiva com cronograma</li></ul></div>
+      <div><h5><svg><use href="#i-file"/></svg>Cobrado à parte, com aprovação prévia</h5>
+        <ul><li>Assembleias extraordinárias fora do horário combinado</li>
+        <li>Assessoria jurídica, contábil ou de engenharia — contratada diretamente pelo condomínio</li>
+        <li>Projetos de saneamento, consultoria ou implantação de sistemas fora da rotina</li>
+        <li>Custos externos do condomínio (obras, materiais, taxas), sempre com aprovação do conselho</li></ul></div>
+    </div>
+    <h3 style="margin-top:22px">Condições de contratação</h3>
+    <div class="kv">
+      <div><small>Taxa de implantação</small><b>Não há cobrança</b></div>
+      <div><small>Contrato</small><b>Pessoa jurídica · 12 meses renováveis</b></div>
+      <div><small>Transição</small><b>Até 30 dias, com diagnóstico inicial ao conselho</b></div>
+      <div><small>Rescisão</small><b>Qualquer parte, com aviso prévio de 30 dias</b></div>
+    </div>
+    <p>Reajuste anual pelo índice definido em contrato. As condições finais são formalizadas em instrumento próprio, após aprovação da proposta.</p>
+  </div><div class="foot"><span>MP SERVIÇOS · SÍNDICO PROFISSIONAL</span><span>Remuneração e condições</span></div></section>`;
+}
+
+function assessoriaBlocks(d){
+  const pres = d.presence ? esc(d.presence) : "encontros programados combinados com a sindicância";
+  return `<section class="sheet"><div class="page">
+    <div class="eyebrow">Assessoria Condominial</div>
+    <h3>Frentes de apoio ao síndico morador</h3>
+    <p>A assessoria fortalece quem foi eleito — <b>a representação legal e as decisões continuam sendo do síndico e da assembleia</b>. Eu entro com método, controle e experiência de auditoria nas frentes que mais pesam:</p>
+    <div class="two">
+      <div><h5><svg><use href="#i-wallet"/></svg>Financeiro e cobrança</h5>
+        <ul><li>Organização do fluxo de caixa e do orçamento anual</li>
+        <li>Rotina de cobrança da inadimplência dentro dos prazos</li>
+        <li>Taxa extra e fundo de reserva rastreáveis separadamente</li>
+        <li>Prestação de contas mensal montada para o conselho aprovar sem retrabalho</li></ul></div>
+      <div><h5><svg><use href="#i-file"/></svg>Contratos e documentos</h5>
+        <ul><li>Revisão de contratos e fornecedores, com cotações registradas</li>
+        <li>Checklist de licenças, AVCB e obrigações em dia</li>
+        <li>Organização documental e preparação de assembleias</li></ul></div>
+      <div><h5><svg><use href="#i-tools"/></svg>Operação e equipe</h5>
+        <ul><li>Rotinas, escalas e checklists para funcionários e terceirizados</li>
+        <li>Cronograma de manutenção preventiva</li>
+        <li>Registro fotográfico de obras e serviços</li></ul></div>
+      <div><h5><svg><use href="#i-shield"/></svg>Controles de confiança</h5>
+        <ul><li>Borderô de pagamentos aprovado antes de pagar</li>
+        <li>Validação dupla e acesso de consulta para o conselho</li>
+        <li>Indicadores simples para o morador conferir todo mês</li></ul></div>
+    </div>
+  </div><div class="foot"><span>MP SERVIÇOS · ASSESSORIA CONDOMINIAL</span><span>Frentes de apoio</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">Assessoria Condominial</div>
+    <h3>Forma de trabalho, investimento e entregáveis</h3>
+    <ul>
+      <li><b>Encontros programados:</b> ${pres} — pauta definida, decisões registradas.</li>
+      <li><b>Canal de consulta</b> no WhatsApp em horário comercial, com resposta em até 1 dia útil; urgência de gestão, retorno no mesmo dia.</li>
+      <li><b>Entregas mensais:</b> prestação de contas organizada, posição da inadimplência e das cobranças, contratos e vencimentos do mês seguinte e pauta sugerida para o conselho.</li>
+      <li><b>Presença em assembleia</b> quando combinada, com material de apresentação preparado.</li>
+    </ul>
+    <div class="two">
+      <div><h5><svg><use href="#i-shield"/></svg>Incluído</h5>
+        <ul><li>Frentes de apoio descritas, nos encontros e entregas mensais</li>
+        <li>Modelos e controles internos de rotina</li>
+        <li>Orientação ao síndico nas decisões de gestão</li></ul></div>
+      <div><h5><svg><use href="#i-file"/></svg>À parte, com aprovação prévia</h5>
+        <ul><li>Assumir a sindicância ou representação legal</li>
+        <li>Assessoria jurídica, contábil ou de engenharia</li>
+        <li>Projetos de saneamento ou implantação fora da rotina</li></ul></div>
+    </div>
+    <h3 style="margin-top:22px">Condições</h3>
+    <div class="kv">
+      <div><small>Taxa de implantação</small><b>Não há cobrança</b></div>
+      <div><small>Contrato</small><b>Pessoa jurídica · prazo combinado em contrato</b></div>
+      <div><small>Limite incluído</small><b>Encontros e consultas conforme o combinado; excedente só com aprovação</b></div>
+      <div><small>Cancelamento</small><b>Qualquer parte, com aviso prévio de 30 dias</b></div>
+    </div>
+  </div><div class="foot"><span>MP SERVIÇOS · ASSESSORIA CONDOMINIAL</span><span>Forma de trabalho e condições</span></div></section>`;
+}
+
+function diagnosticoBlocks(){
+  return `<section class="sheet"><div class="page">
+    <div class="eyebrow">Diagnóstico e Plano de Ação</div>
+    <h3>O que será analisado</h3>
+    <div class="two">
+      <div><h5><svg><use href="#i-wallet"/></svg>Finanças</h5>
+        <ul><li>Balancetes, fluxo de caixa e orçamento vigente</li>
+        <li>Inadimplência: estoque, acordos e o que está ajuizado</li>
+        <li>Taxa extra e fundo de reserva: saldo e rastreabilidade</li>
+        <li>Contratos vigentes e oportunidades de economia</li></ul></div>
+      <div><h5><svg><use href="#i-tools"/></svg>Infraestrutura e operação</h5>
+        <ul><li>Áreas comuns, sistemas críticos e manutenção pendente</li>
+        <li>Licenças, AVCB e documentação técnica</li>
+        <li>Equipe e terceirizados: rotinas e fiscalização</li></ul></div>
+      <div><h5><svg><use href="#i-scale"/></svg>Governança</h5>
+        <ul><li>Convenção, regimento, editais e atas cruzados com a legislação</li>
+        <li>Decisões de assembleia cumpridas ou pendentes</li>
+        <li>Controles de pagamento e prestação de contas atuais</li></ul></div>
+      <div><h5><svg><use href="#i-file"/></svg>Fora do escopo</h5>
+        <ul><li>Execução de obras ou de correções</li>
+        <li>Parecer jurídico, contábil ou de engenharia</li>
+        <li>Assumir a gestão durante a análise</li></ul></div>
+    </div>
+  </div><div class="foot"><span>MP SERVIÇOS · DIAGNÓSTICO</span><span>O que será analisado</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">Diagnóstico e Plano de Ação</div>
+    <h3>Etapas, prazo e investimento do projeto</h3>
+    <ol class="steps">
+      <li><b>Coleta de documentos</b> — convenção, regimento, atas recentes, balancetes, contratos e orçamento, com lista objetiva do que é necessário.</li>
+      <li><b>Visita técnica</b> — vistoria guiada das áreas comuns e sistemas, com registro fotográfico.</li>
+      <li><b>Análise</b> — cruzamento documental e financeiro, com achados priorizados por gravidade, urgência e tendência.</li>
+      <li><b>Apresentação do plano</b> — relatório entregue e apresentado ao conselho, com plano de ação 30/60/90 dias, responsáveis sugeridos e estimativas para decisão.</li>
+    </ol>
+    <p>O prazo total é combinado na contratação, contado da entrega dos documentos. O relatório é do condomínio: pode ser usado em assembleia e com qualquer gestão, sem obrigação de contratar os demais serviços.</p>
+    <div class="two">
+      <div><h5><svg><use href="#i-shield"/></svg>Incluído no investimento</h5>
+        <ul><li>Análise completa das frentes descritas</li>
+        <li>Visita técnica com registro fotográfico</li>
+        <li>Relatório com achados priorizados e plano 30/60/90</li>
+        <li>Apresentação presencial ao conselho</li></ul></div>
+      <div><h5><svg><use href="#i-file"/></svg>À parte, com aprovação prévia</h5>
+        <ul><li>Laudos técnicos de engenharia ou pareceres jurídicos</li>
+        <li>Apresentação adicional em assembleia geral</li>
+        <li>Execução do plano (síndico profissional ou assessoria)</li></ul></div>
+    </div>
+    <h3 style="margin-top:22px">Condições</h3>
+    <div class="kv">
+      <div><small>Acesso</small><b>Documentos e áreas comuns liberados pelo condomínio</b></div>
+      <div><small>Sigilo</small><b>Informações usadas só para o diagnóstico</b></div>
+      <div><small>Pagamento</small><b>Conforme a forma indicada no investimento</b></div>
+      <div><small>Validade</small><b>Conforme o prazo desta proposta</b></div>
+    </div>
+  </div><div class="foot"><span>MP SERVIÇOS · DIAGNÓSTICO</span><span>Etapas e condições</span></div></section>`;
+}
+
+$("proposal-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const condo = $("condo").value.trim();
+  const selected = SERVICES.filter(s=>$("service-"+s.key).checked)
+    .map(s=>({...s, fee:parseMoney($("fee-"+s.key).value), period:$("period-"+s.key).value}));
+  if(!condo){ alert("Informe o nome do condomínio."); $("condo").focus(); return; }
+  if(!selected.length){ alert("Escolha pelo menos um serviço."); return; }
+  const bad = selected.find(s=>!(s.fee>0));
+  if(bad){ alert("Informe o valor de: "+bad.name); $("fee-"+bad.key).focus(); return; }
+
+  const units = parseInt($("units").value.replace(/\D/g,""),10) || 0;
+  const dateVal = $("proposal-date").value;
+  const dateBR = dateVal ? dateVal.split("-").reverse().join("/") : new Date().toLocaleDateString("pt-BR");
+  const d = {
+    condo, representative:$("representative").value.trim(), units, dateBR,
+    presence:$("presence").value.trim(), payment:$("payment").value.trim(),
+    start:$("start-date").value.trim(), validity:$("validity").value.trim()||"15",
+    notes:$("notes").value.trim()
+  };
+  const monthly = selected.filter(s=>s.period==="Mensal").reduce((a,s)=>a+s.fee,0);
+
+  const modalities = SERVICES.map(s=>{
+    const on = selected.some(x=>x.key===s.key);
+    return `<div class="mod ${on?"":"off"}">
+      <span class="svc-ico"><svg><use href="#${s.icon}"/></svg></span>
+      <div><span class="tag ${on?"in":"out"}">${on?"Incluído nesta proposta":"Não incluído"}</span>
+      <h4>${s.name}</h4><p>${s.short}</p></div></div>`;
+  }).join("");
+
+  const rows = selected.map(s=>`<tr><td>${s.name}</td><td>${esc(s.period)}</td>
+    <td class="val">${money(s.fee)}</td>
+    <td class="val">${units?money(s.fee/units):"—"}</td></tr>`).join("");
+  const totalRow = monthly>0 ? `<tr class="total"><td>Total mensal</td><td>Mensal</td>
+    <td class="val">${money(monthly)}</td><td class="val">${units?money(monthly/units)+" / unidade":"—"}</td></tr>` : "";
+
+  let serviceSections = referencesBlock();
+  if(selected.some(s=>s.key==="sindico")) serviceSections += sindicoBlocks(d);
+  if(selected.some(s=>s.key==="assessoria")) serviceSections += assessoriaBlocks(d);
+  if(selected.some(s=>s.key==="diagnostico")) serviceSections += diagnosticoBlocks(d);
+
+  const waText = encodeURIComponent(
+`Olá! Segue a proposta da MP Serviços para o ${condo}${units?` (${units} unidades)`:""}:\n` +
+selected.map(s=>`• ${s.name}: ${money(s.fee)} (${s.period.toLowerCase()})${units?` — ${money(s.fee/units)}/unidade`:""}`).join("\n") +
+`\nValidade: ${d.validity} dias. Gestão com método, presença programada, controles de confiança e prestação de contas mensal.\nPosso apresentar os detalhes quando quiserem. — Michell Patrick, síndico profissional · mpservicosam.com.br`);
+
+  $("doc").innerHTML = `
+  <div class="doc-actions no-print">
+    <button type="button" class="btn-primary" onclick="window.print()">Imprimir / salvar PDF</button>
+    <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">Resumo no WhatsApp</a>
+    <button type="button" class="btn-ghost" onclick="document.getElementById('form-screen').scrollIntoView({behavior:'smooth'})">Editar</button>
+  </div>
+
+  <section class="sheet"><div class="cover">
+    <div class="kicker">Proposta de serviços</div>
+    <img class="logo" src="https://mpservicosam.com.br/logo.png" alt="MP Serviços" onerror="this.style.display='none'">
+    <h2>Gestão condominial com <em>método e transparência</em></h2>
+    <p class="sub">Uma proposta de atuação construída para a realidade do condomínio, com rigor financeiro, organização operacional e prestação de contas clara.</p>
+    <div class="meta">
+      <div><small>Proposta para</small><b>${esc(condo)}</b></div>
+      ${units?`<div><small>Unidades</small><b>${units}</b></div>`:""}
+      <div><small>MP Serviços</small><b>Administração condominial</b></div>
+      <div><small>Manaus/AM</small><b>${esc(dateBR)}</b></div>
+    </div>
+  </div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">01 · Apresentação</div>
+    <h3>Uma gestão profissional, orientada por dados</h3>
+    <p>${d.representative?`Ao(À) <b>${esc(d.representative)}</b>, do <b>${esc(condo)}</b>,`:`Prezados membros do conselho do <b>${esc(condo)}</b>,`}</p>
+    <p>Apresento esta proposta para apoiar a administração do condomínio com processos claros, controles financeiros consistentes e acompanhamento da operação. O trabalho parte das necessidades e prioridades definidas com a sindicância e os representantes do condomínio${d.notes?`: <b>${esc(d.notes)}</b>`:""}.</p>
+    <p>A experiência em gestão administrativa, financeira, controladoria e auditoria sustenta uma atuação voltada à previsibilidade, à conservação patrimonial e à transparência nas decisões e na prestação de contas — preservando a autonomia do condomínio em decidir.</p>
+    <div class="kv">
+      <div><small>Condomínio</small><b>${esc(condo)}</b></div>
+      <div><small>Representante</small><b>${esc(d.representative||"Conselho do condomínio")}</b></div>
+      <div><small>Serviço(s) proposto(s)</small><b>${selected.map(s=>s.name).join(" · ")}</b></div>
+      <div><small>Data da proposta</small><b>${esc(dateBR)} · Manaus/AM</b></div>
+    </div>
+    <div class="callout"><b>Premissa de trabalho.</b> O escopo final, os limites de autoridade, a rotina de atendimento e os indicadores serão acordados com o condomínio antes do início da prestação dos serviços.</div>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>mpservicosam.com.br</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">02 · Modalidades</div>
+    <h3>Serviços propostos</h3>
+    <p>Modalidade(s) objeto da contratação, com escopo ajustado à realidade do condomínio. Os blocos detalhados de cada serviço escolhido vêm nas páginas seguintes.</p>
+    ${modalities}
+    <div class="callout"><b>Delimitação necessária.</b> Esta proposta não presume poderes de representação, aprovação de despesas ou execução de obras além do serviço contratado. Esses limites são definidos formalmente com o condomínio.</div>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>Modalidades</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">03 · Método</div>
+    <h3>Os cinco pilares da gestão</h3>
+    <p>A atuação combina planejamento, rotina de acompanhamento e registro das decisões, com entregas ajustadas ao escopo contratado.</p>
+    <div class="pillars">
+      <div class="pillar"><svg><use href="#i-wallet"/></svg><b>1. Gestão financeira e orçamentária</b><p>Orçamento, arrecadação, despesas e fundos com destinação específica rastreáveis.</p></div>
+      <div class="pillar"><svg><use href="#i-building"/></svg><b>2. Patrimônio e infraestrutura</b><p>Manutenção preventiva planejada, contratos revisados e cotações registradas.</p></div>
+      <div class="pillar"><svg><use href="#i-users"/></svg><b>3. Operação e pessoas</b><p>Rotinas, checklists e fiscalização de equipes e fornecedores.</p></div>
+      <div class="pillar"><svg><use href="#i-shield"/></svg><b>4. Segurança e convivência</b><p>Sistemas e áreas comuns acompanhados, pendências registradas e encaminhadas.</p></div>
+      <div class="pillar"><svg><use href="#i-scale"/></svg><b>5. Governança e transparência</b><p>Decisões rastreáveis: convenção × regimento × atas × legislação.</p></div>
+    </div>
+    <div class="callout"><b>Ferramentas de gestão:</b> relatórios visuais, dashboards e ferramentas digitais próprias para dar visibilidade a indicadores, tarefas e prestação de contas — gestão ágil, sem achismo.</div>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>Método</span></div></section>
+
+  ${serviceSections}
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">04 · Investimento e condições</div>
+    <h3>Investimento proposto</h3>
+    <table><thead><tr><th>Serviço</th><th>Periodicidade</th><th class="val">Valor</th><th class="val">Por unidade</th></tr></thead>
+    <tbody>${rows}${totalRow}</tbody></table>
+    <div class="kv">
+      <div><small>Forma de pagamento</small><b>${esc(d.payment||"A combinar")}</b></div>
+      <div><small>Início previsto</small><b>${esc(d.start||"Após aprovação da proposta")}</b></div>
+      <div><small>Validade desta proposta</small><b>${esc(d.validity)} dias</b></div>
+      <div><small>Taxa de implantação</small><b>Não há cobrança</b></div>
+    </div>
+    <p>Valores, tributos, reajustes, prazos e condições de encerramento são formalizados em contrato antes do início. Custos externos do condomínio só são executados com aprovação prévia do conselho.</p>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>Investimento</span></div></section>
+
+  <section class="sheet"><div class="page">
+    <div class="eyebrow">05 · Próximos passos</div>
+    <h3>Alinhamento, aprovação e início</h3>
+    <ol class="steps">
+      <li><b>Validar escopo e prioridades</b> — confirmar serviço(s), entregas, presença, interlocutores e limites de atuação.</li>
+      <li><b>Formalizar as condições</b> — investimento, pagamento, prazos e demais condições negociadas.</li>
+      <li><b>Formalizar a contratação</b> — responsabilidades, poderes, prestação de contas e regras de aprovação em instrumento próprio.</li>
+      <li><b>Reunião de início</b> — documentos essenciais, canais de comunicação e plano de trabalho inicial.</li>
+    </ol>
+    <p><b>Documentos e informações iniciais:</b> convenção, regimento interno, orçamento vigente, balancetes, contratos, calendário de obrigações e contatos autorizados — ajustados ao serviço contratado.</p>
+    <h3 style="margin-top:22px">Aceite da proposta</h3>
+    <p>O aceite abaixo registra a intenção de prosseguir com a contratação nos termos desta proposta. A prestação dos serviços começa após a formalização contratual aplicável.</p>
+    <div class="sign">
+      <div><b>Michell Patrick de Souza Moraes</b>MP Serviços · Síndico Profissional<br>Manaus/AM · ${esc(dateBR)}</div>
+      <div><b>${esc(d.representative||"Representante do condomínio")}</b>${esc(condo)}<br>Data: ____/____/________</div>
+    </div>
+    <div class="callout" style="margin-top:26px"><b>Contato direto:</b> (92) 98553-7155 · mpsmdem@gmail.com · mpservicosam.com.br<br>Agradeço a oportunidade e coloco-me à disposição para apresentar o portfólio de gestão e responder a qualquer questionamento.</div>
+  </div><div class="foot"><span>MP SERVIÇOS · PROPOSTA COMERCIAL</span><span>Transformando propósitos em resultados</span></div></section>`;
+
+  $("doc").classList.add("show");
+  $("doc").scrollIntoView({behavior:"smooth"});
+});
 </script>
 </body>
 </html>
