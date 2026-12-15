@@ -137,7 +137,8 @@ tr.total td{background:var(--cyan-soft);font-weight:800;color:var(--navy);border
 .doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
 
 @media print{
-  @page{size:A4;margin:11mm}
+  @page{size:A4;margin:12mm}
+  html{font-size:14px}
   html,body{background:#fff!important;height:auto!important;overflow:visible!important}
   /* formulário e botões nunca imprimem */
   .no-print,#form-screen,.doc-actions{display:none!important}
@@ -145,18 +146,37 @@ tr.total td{background:var(--cyan-soft);font-weight:800;color:var(--navy);border
   #doc{display:block!important;margin:0;padding:0;height:auto!important;overflow:visible!important}
   /* cores da capa e dos destaques preservadas mesmo sem "gráficos de fundo" */
   #doc,#doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  /* cada folha começa em página nova; nada de overflow hidden (clipa e gera
-     folhas em branco no celular/Safari) nem altura travada */
-  .sheet{box-shadow:none;border:0;border-radius:0;margin:0;padding:0;
+  /* FLUXO CONTÍNUO: só a capa quebra página. Forçar página nova por folha
+     gerava folhas em branco no aparelho (páginas 8 e 10): folha um pouco
+     mais alta que a página transbordava só o rodapé e a quebra seguinte
+     deixava página vazia; grid + break-inside:avoid também fragmenta mal
+     no WebKit/Safari. Seções fluem uma após a outra, sem página vazia. */
+  .sheet{display:block;box-shadow:none;border:0;border-radius:0;margin:0;padding:0;
     height:auto!important;max-height:none!important;overflow:visible!important;
+    page-break-inside:auto;break-inside:auto;page-break-before:auto;break-before:auto}
+  .sheet:first-of-type{page-break-after:always;break-after:page}
+  .sheet+.sheet .page{border-top:2px solid var(--cyan-soft);padding-top:20px}
+  .page{padding:20px 6px 8px;overflow:visible!important;height:auto!important;max-height:none!important}
+  .cover{border-radius:0;overflow:hidden;height:auto!important;max-height:none!important;padding:40px 34px 36px}
+  .cover h2{font-size:2rem}
+  .foot{padding:10px 6px 4px}
+  /* grids viram flex na impressão (fragmenta melhor em qualquer navegador)
+     e o layout de duas colunas vale mesmo com viewport de celular */
+  .two,.kv,.sign{display:flex;flex-wrap:wrap;gap:12px 18px}
+  .two>*{flex:1 1 44%}
+  .kv>*{flex:1 1 44%}
+  .sign>*{flex:1 1 44%}
+  .stats,.pillars{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{flex:1 1 26%}
+  .pillar{flex:1 1 28%}
+  /* nenhum bloco grande é forçado inteiro: tudo pode fluir entre páginas */
+  .two,.kv,.stats,.pillars,table,.mod,.pillar,.stat,.callout,.kv div,.sign div,li{
     page-break-inside:auto;break-inside:auto}
-  .sheet+.sheet{page-break-before:always;break-before:page}
-  .page{overflow:visible!important;height:auto!important;max-height:none!important}
-  .cover{border-radius:0;overflow:hidden;height:auto!important;max-height:none!important}
-  /* blocos grandes podem quebrar entre páginas; só itens pequenos ficam inteiros */
-  .two,.kv,.stats,.pillars,table{page-break-inside:auto;break-inside:auto}
-  .mod,.pillar,.stat,.callout,.kv div,.sign div,tr{page-break-inside:avoid;break-inside:avoid}
-  h3,h4,h5{page-break-after:avoid;break-after:avoid}
+  tr{page-break-inside:avoid;break-inside:avoid}
+  h3,h4,h5,.eyebrow{page-break-after:avoid;break-after:avoid}
+  body{line-height:1.45}
+  .page li{margin-bottom:7px}
+  .sign{margin-top:22px}
   img{max-width:100%}
 }
 </style>
